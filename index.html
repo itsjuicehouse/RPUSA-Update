@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RPUSA 2027 Plan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -89,6 +94,9 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   @media print{html{scroll-snap-type:none}.slide{min-height:auto;break-after:page}}
 </style>
+</head>
+<body>
+
 
 <!-- COVER -->
 <section class="slide" id="cover">
@@ -117,7 +125,7 @@
     <span class="lab" style="margin-top:clamp(20px,5vh,60px)">Where we are</span>
     <p class="lead" style="margin-top:14px;max-width:30ch">The engine is working. Leads are signing, including ones from the summer.</p>
     <div class="stats" style="margin-top:clamp(28px,6vh,70px)">
-      <div class="stat"><div class="caps">Leads delivered</div><div class="n blue">678</div><div class="t">Unique leads since March 2</div></div>
+      <div class="stat"><div class="caps">Leads delivered</div><div class="n blue">678</div><div class="t">Unique leads since March</div></div>
       <div class="stat"><div class="caps">Pipeline value</div><div class="n blue">$800K+</div><div class="t">Up to, in roofing work moving through your pipeline</div></div>
       <div class="stat"><div class="caps">Contracts signed</div><div class="n blue">47</div><div class="t">Homeowners who signed with Roofing Pros since March</div></div>
       <div class="stat"><div class="caps">Deals closing</div><div class="n word">Cash deal</div><div class="t">Signed recently. We screen leads before they reach your team, so reps spend time on homeowners who can buy.</div></div>
@@ -209,7 +217,8 @@
 <script>
 (function(){
   // Reset chart: steady learning vs. learning that restarts after late payments (illustrative)
-  const W=820,H=300,L=12,R=12,T=16,B=34,N=60;
+  const host=document.getElementById("reset");
+  const W=(host.clientWidth&&host.clientWidth<600)?480:820,H=300,L=12,R=12,T=16,B=34,N=60;
   const x=d=>L+(W-L-R)*d/N, y=v=>T+(H-T-B)*(1-v/100);
   const curve=t=>100*(1-Math.exp(-t/13));
   let steady=[],broken=[];
@@ -227,13 +236,12 @@
   [0,50,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#CFCFC8"/>';});
   resets.forEach(r=>{const x0=x(r),x1=x(r+gap);
     s+='<rect x="'+x0+'" y="'+T+'" width="'+(x1-x0)+'" height="'+(H-T-B)+'" fill="#E3E3DD"/>';
-    s+='<text x="'+(x0+(x1-x0)/2)+'" y="'+(T+14)+'" text-anchor="middle" font-size="12" font-weight="700" letter-spacing=".05em" fill="#1C1C1C">LATE</text>';});
+    s+='<text x="'+(x0+(x1-x0)/2)+'" y="'+y(45)+'" text-anchor="middle" font-size="12" font-weight="700" letter-spacing=".05em" fill="#1C1C1C">LATE</text>';});
   s+='<polyline points="'+pl(steady)+'" fill="none" stroke="#0C2696" stroke-width="3.5"/>';
   s+='<polyline points="'+pl(broken)+'" fill="none" stroke="#1C1C1C" stroke-width="3.5" stroke-linejoin="round"/>';
-  s+='<text x="'+(x(N)-4)+'" y="'+(y(curve(N))-10)+'" text-anchor="end" font-size="13" font-weight="700" fill="#0C2696">KEEPS BUILDING</text>';
-  s+='<text x="'+(x(resets[1]+gap)+8)+'" y="'+(y(4)-4)+'" font-size="13" font-weight="700" fill="#1C1C1C">BACK TO ZERO</text>';
+  s+='<text x="'+(x(N)-4)+'" y="'+(y(curve(N))+20)+'" text-anchor="end" font-size="13" font-weight="700" fill="#0C2696">KEEPS BUILDING</text>';
+  s+='<text x="'+(x(resets[1])-8)+'" y="'+(y(4)-4)+'" text-anchor="end" font-size="13" font-weight="700" fill="#1C1C1C">BACK TO ZERO</text>';
   [[0,"WEEK 1"],[21,"WEEK 4"],[42,"WEEK 7"],[60,"WEEK 9"]].forEach(([d,t])=>{s+='<text x="'+x(d)+'" y="'+(H-10)+'" text-anchor="'+(d===0?"start":(d===N?"end":"middle"))+'" font-size="11" font-weight="500" letter-spacing=".06em" fill="#6E6E69">'+t+'</text>';});
-  s+='<text x="'+(L+4)+'" y="'+(T+14)+'" font-size="11" font-weight="500" letter-spacing=".06em" fill="#6E6E69">CAMPAIGN PERFORMANCE</text>';
   s+='</svg>';
   document.getElementById("reset").innerHTML=s;
 
@@ -262,3 +270,6 @@
   });
 })();
 </script>
+
+</body>
+</html>
